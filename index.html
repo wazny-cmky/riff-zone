@@ -1,0 +1,336 @@
+
+<div class="app">
+  <header class="topbar">
+    <a class="logo" href="#"><span>RIFF</span> ZONE</a>
+    <div class="top-subtitle">POLSKA AKADEMIA GITARY</div>
+    <div class="top-level">🎸 UCZ SIĘ • ĆWICZ • GRAJ</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">TWOJA GITAROWA DROGA ZACZYNA SIĘ TUTAJ</div>
+      <h1>POZNAJ.<br><span>ZAGRAJ.</span><br>ROZWIJAJ SIĘ.</h1>
+      <p>Akordy, nuty, tabulatury, ćwiczenia i rytm. Wszystko, czego potrzebujesz, aby rozwijać swoje umiejętności gitarowe.</p>
+      <button class="primary-btn" onclick="showPage('akordy')">ROZPOCZNIJ NAUKĘ →</button>
+    </div>
+    <div class="hero-art">
+      <div class="hero-circle"></div>
+      <div class="hero-guitar">🎸</div>
+      <span class="hero-note note-one">♪</span>
+      <span class="hero-note note-two">♫</span>
+    </div>
+  </section>
+
+  <nav class="navigation">
+    <button class="nav-btn active" data-page="akordy" onclick="showPage('akordy')">🎸 Akordy</button>
+    <button class="nav-btn" data-page="gra" onclick="showPage('gra')">📚 Nauka gry</button>
+    <button class="nav-btn" data-page="nuty" onclick="showPage('nuty')">🎼 Nauka nut</button>
+    <button class="nav-btn" data-page="taby" onclick="showPage('taby')">🎵 Tabulatury</button>
+    <button class="nav-btn" data-page="cwiczenia" onclick="showPage('cwiczenia')">🧠 Ćwiczenia</button>
+  </nav>
+
+  <main>
+    <!-- AKORDY -->
+    <section class="view active" id="page-akordy">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">BIBLIOTEKA CHWYTÓW</div>
+          <h2>Odkrywaj akordy</h2>
+        </div>
+        <p>Wybierz akord, zobacz diagram i poznaj sposób jego zagrania.</p>
+      </div>
+
+      <div class="chord-tools">
+        <input id="chordSearch" placeholder="Szukaj akordu, np. Am, Cmaj7..." oninput="renderChords()">
+        <select id="chordType" onchange="renderChords()">
+          <option value="all">Wszystkie rodzaje</option>
+          <option value="dur">Durowe</option>
+          <option value="moll">Molowe</option>
+          <option value="maj7">Durowe septymowe</option>
+          <option value="7">Dominantowe</option>
+          <option value="6">Sekstowe</option>
+          <option value="m7">Molowe septymowe</option>
+        </select>
+      </div>
+
+      <div class="chord-layout">
+        <div id="chordGrid" class="chord-grid"></div>
+        <aside class="chord-detail">
+          <div class="eyebrow">WYBRANY AKORD</div>
+          <h3 id="detailName">C</h3>
+          <div id="detailDiagram" class="detail-diagram"></div>
+          <p id="detailDescription">Akord C-dur.</p>
+          <button class="primary-btn full" onclick="playSelectedChord()">▶ ODSŁUCHAJ AKORD</button>
+          <div class="small-note">Dźwięk jest generowany elektronicznie.</div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- NAUKA GRY -->
+    <section class="view" id="page-gra">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">KROK PO KROKU</div>
+          <h2>Nauka gry na gitarze</h2>
+        </div>
+        <p>Od pierwszego kontaktu z gitarą do własnych riffów.</p>
+      </div>
+
+      <div class="level-row">
+        <button class="level active" onclick="filterLessons('początkujący',this)">Początkujący</button>
+        <button class="level" onclick="filterLessons('średni',this)">Średniozaawansowany</button>
+        <button class="level" onclick="filterLessons('zaawansowany',this)">Zaawansowany</button>
+      </div>
+      <div class="lesson-grid" id="lessonGrid"></div>
+    </section>
+
+    <!-- NAUKA NUT -->
+    <section class="view" id="page-nuty">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">ZAPIS MUZYCZNY</div>
+          <h2>Nauka czytania nut</h2>
+        </div>
+        <p>Poznaj pięciolinię, nazwy dźwięków i wartości rytmiczne.</p>
+      </div>
+
+      <div class="theory-card">
+        <h3>Pięciolinia i klucz wiolinowy</h3>
+        <p>Pięciolinia składa się z pięciu poziomych linii. Nuty zapisuje się na liniach lub w przestrzeniach pomiędzy nimi.</p>
+        <div class="staff-wrap">
+          <div class="clef">𝄞</div>
+          <div class="staff">
+            <div class="staff-lines"></div>
+            <span class="staff-note">●</span>
+          </div>
+        </div>
+        <div class="staff-labels">
+          <span>Linie od dołu: E – G – H – D – F</span>
+          <span>Pola od dołu: F – A – C – E</span>
+        </div>
+      </div>
+
+      <div class="lesson-grid">
+        <article class="lesson-card">
+          <div class="lesson-number">01</div>
+          <h3>Nazwy nut</h3>
+          <p>W polskim zapisie poznaj dźwięki C, D, E, F, G, A, H. Po H następuje kolejne C. Na gitarze te same dźwięki występują w różnych miejscach gryfu.</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-number">02</div>
+          <h3>Wartości rytmiczne</h3>
+          <p>Cała nuta trwa cztery ćwierćnuty w metrum 4/4. Półnuta trwa dwie ćwierćnuty, ćwierćnuta jedną, a ósemka połowę ćwierćnuty.</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-number">03</div>
+          <h3>Znaki muzyczne</h3>
+          <p>Krzyżyk podwyższa dźwięk o pół tonu, bemol obniża go o pół tonu, a kasownik odwołuje wcześniejsze podwyższenie lub obniżenie.</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-number">04</div>
+          <h3>Metrum</h3>
+          <p>W metrum 4/4 liczysz do czterech. W 3/4 liczysz do trzech. Górna liczba mówi, ile części jest w takcie, a dolna określa ich wartość.</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-number">05</div>
+          <h3>Nuty na gryfie</h3>
+          <p>Każdy próg podwyższa dźwięk o pół tonu. Naucz się nazw pustych strun i odnajduj kolejne dźwięki na gryfie.</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-number">06</div>
+          <h3>Ćwiczenie czytania</h3>
+          <p>Odczytaj nazwę nuty z pięciolinii, znajdź ją na gitarze i zagraj. Zacznij od wolnego tempa.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TABULATURY -->
+    <section class="view" id="page-taby">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">CZYTAJ I GRAJ</div>
+          <h2>Nauka tabulatur</h2>
+        </div>
+        <p>Dowiedz się, jak odczytywać struny, progi, rytm i symbole.</p>
+      </div>
+
+      <div class="theory-card">
+        <h3>Jak zbudowana jest tabulatura?</h3>
+        <p>Tabulatura gitarowa ma sześć poziomych linii. Każda linia oznacza jedną strunę. Górna linia to najcieńsza struna e, a dolna to najgrubsza struna E.</p>
+        <div class="tab-example">
+          <div class="tab-line"><span>e</span><b>0</b><i>—</i><b>1</b><i>—</i><b>3</b><i>—</i></div>
+          <div class="tab-line"><span>H</span><i>—</i><b>1</b><i>—</i><b>3</b><i>—</i><i>—</i></div>
+          <div class="tab-line"><span>G</span><i>—</i><i>—</i><b>2</b><i>—</i><i>—</i><i>—</i></div>
+          <div class="tab-line"><span>D</span><i>—</i><i>—</i><i>—</i><i>—</i><i>—</i><i>—</i></div>
+          <div class="tab-line"><span>A</span><i>—</i><i>—</i><i>—</i><i>—</i><i>—</i><i>—</i></div>
+          <div class="tab-line"><span>E</span><i>—</i><i>—</i><i>—</i><i>—</i><i>—</i><i>—</i></div>
+        </div>
+        <div class="small-note">Czytaj od lewej do prawej. Cyfry ustawione pionowo oznaczają dźwięki grane jednocześnie.</div>
+      </div>
+
+      <div class="theory-card">
+        <div class="eyebrow">INSTRUKCJA KROK PO KROKU</div>
+        <h3>Jak dokładnie czytać tabulaturę?</h3>
+        <div class="tab-guide">
+          <div class="guide-step"><span>01</span><div><h4>Rozpoznaj strunę</h4><p>Odczytaj literę z lewej strony. e oznacza najcieńszą strunę, H drugą, G trzecią, D czwartą, A piątą, a E najgrubszą. To standardowe nazwy strun w polskim zapisie tabulatur.</p></div></div>
+          <div class="guide-step"><span>02</span><div><h4>Odczytaj numer progu</h4><p>0 oznacza pustą strunę. 1 oznacza pierwszy próg, 2 drugi, 3 trzeci itd. Naciśnij strunę palcem tuż za metalowym progiem, nie na samym metalowym elemencie.</p></div></div>
+          <div class="guide-step"><span>03</span><div><h4>Czytaj od lewej do prawej</h4><p>Cyfry po kolei na tej samej linii oznaczają kolejne dźwięki. Najpierw odczytaj pierwszy zapis, zagraj go, a potem przejdź do następnego.</p></div></div>
+          <div class="guide-step"><span>04</span><div><h4>Graj dźwięki jednocześnie</h4><p>Jeśli cyfry znajdują się dokładnie jedna nad drugą, oznaczają dźwięki grane w tym samym momencie. Zwykle jest to akord lub dwudźwięk.</p></div></div>
+          <div class="guide-step"><span>05</span><div><h4>Sprawdź rytm</h4><p>Odstępy w zapisie tekstowym nie zawsze określają dokładną długość nut. Rytm odczytuj z notacji rytmicznej lub nagrania, jeśli jest dostępne.</p></div></div>
+          <div class="guide-step"><span>06</span><div><h4>Zwróć uwagę na techniki</h4><p>Litery i znaki obok cyfr informują o sposobie zagrania dźwięku, na przykład podciągnięciu struny, przesunięciu palca lub legato.</p></div></div>
+        </div>
+        <h3>Najważniejsze symbole</h3>
+        <div class="symbol-grid">
+          <div><b>0</b><span>Pusta struna</span></div>
+          <div><b>3</b><span>Trzeci próg</span></div>
+          <div><b>h</b><span>Hammer-on – uderzenie palcem w wyższy próg bez ponownego kostkowania</span></div>
+          <div><b>p</b><span>Pull-off – oderwanie palca, aby zabrzmiał niższy dźwięk</span></div>
+          <div><b>/</b><span>Slide w górę gryfu</span></div>
+          <div><b>\</b><span>Slide w dół gryfu</span></div>
+          <div><b>b</b><span>Bend – podciągnięcie struny</span></div>
+          <div><b>~</b><span>Vibrato – zmiana wysokości dźwięku</span></div>
+          <div><b>x</b><span>Dźwięk tłumiony</span></div>
+          <div><b>PM</b><span>Tłumienie dłonią przy mostku</span></div>
+        </div>
+      </div>
+
+      <div class="theory-card">
+        <div class="eyebrow">PIERWSZE TABULATURY</div>
+        <h3>Ćwiczenia i proste riffy</h3>
+        <p>To autorskie ćwiczenia. Zacznij wolno, a potem zwiększaj tempo.</p>
+
+        <div class="riff-item">
+          <h4>Ćwiczenie 1 – pierwsze progi</h4>
+          <p>Graj po kolei na cienkiej strunie e.</p>
+          <pre class="riff-tab">e|--0--1--2--3--|
+H|--------------|
+G|--------------|
+D|--------------|
+A|--------------|
+E|--------------|</pre>
+        </div>
+        <div class="riff-item">
+          <h4>Ćwiczenie 2 – przechodzenie między strunami</h4>
+          <p>Graj po kolei na strunie G.</p>
+          <pre class="riff-tab">e|--------------|
+H|--------------|
+G|--0--2--4--2--|
+D|--------------|
+A|--------------|
+E|--------------|</pre>
+        </div>
+        <div class="riff-item">
+          <h4>Ćwiczenie 3 – prosty riff rockowy</h4>
+          <p>Używaj kostkowania naprzemiennego.</p>
+          <pre class="riff-tab">e|----------------|
+H|----------------|
+G|----------------|
+D|----------------|
+A|--2--2--5--2----|
+E|--0--0--3--0----|</pre>
+        </div>
+        <div class="riff-item">
+          <h4>Ćwiczenie 4 – riff grunge</h4>
+          <p>Autorski motyw do ćwiczenia rytmu i power chordów.</p>
+          <pre class="riff-tab">e|----------------|
+H|----------------|
+G|----------------|
+D|------5-----3---|
+A|--2---5--2--3---|
+E|--0---3--0--1---|</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ĆWICZENIA -->
+    <section class="view" id="page-cwiczenia">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">TWÓJ GITAROWY TRENING</div>
+          <h2>Ćwiczenia i postępy</h2>
+        </div>
+        <p>Ćwicz regularnie, kontroluj tempo i sprawdzaj swoją wiedzę.</p>
+      </div>
+
+      <div class="daily-card">
+        <div class="daily-icon">🔥</div>
+        <div class="daily-info">
+          <div class="eyebrow">TWOJA SYSTEMATYCZNOŚĆ</div>
+          <h3><span id="streakCount">0</span> dni z rzędu</h3>
+          <p id="streakMessage">Zrób dziś ćwiczenie, aby rozpocząć passę.</p>
+        </div>
+        <div class="streak-record">
+          <span>REKORD</span>
+          <strong id="streakRecord">0 dni</strong>
+        </div>
+      </div>
+
+      <div class="metronome-card">
+        <div class="metronome-heading">
+          <div><div class="eyebrow">TRENING RYTMU</div><h3>Metronom</h3></div>
+          <div class="metronome-status" id="metroStatus">ZATRZYMANY</div>
+        </div>
+        <div class="bpm-display"><strong id="bpmValue">90</strong><span>BPM</span></div>
+        <input id="bpmSlider" type="range" min="40" max="220" value="90">
+        <div class="bpm-controls">
+          <button onclick="changeBpm(-5)">−5</button>
+          <button onclick="changeBpm(-1)">−1</button>
+          <button onclick="changeBpm(1)">+1</button>
+          <button onclick="changeBpm(5)">+5</button>
+        </div>
+        <div class="metro-settings">
+          <label>METRUM
+            <select id="metroMeter">
+              <option value="4">4/4</option>
+              <option value="3">3/4</option>
+              <option value="2">2/4</option>
+              <option value="6">6/8</option>
+            </select>
+          </label>
+          <label>AKCENT
+            <select id="metroAccent">
+              <option value="first">Pierwsze uderzenie</option>
+              <option value="none">Bez akcentu</option>
+            </select>
+          </label>
+        </div>
+        <div class="beat-lights" id="beatLights"></div>
+        <button class="primary-btn metro-start" id="metroButton" onclick="toggleMetronome()">▶ URUCHOM METRONOM</button>
+        <p class="small-note">Zacznij od 60–80 BPM. Graj równo z kliknięciami.</p>
+      </div>
+
+      <div class="extra-exercises">
+        <div class="eyebrow">TRENUJ REGULARNIE</div>
+        <h3>Więcej ćwiczeń</h3>
+        <div class="exercise-grid">
+          <article class="exercise-card"><span>01</span><h4>Zmiana akordów</h4><p>Przełączaj się między G i D. Zagraj cztery uderzenia na każdy akord. Staraj się nie zatrzymywać rytmu.</p><small>CEL: PŁYNNOŚĆ ZMIAN</small></article>
+          <article class="exercise-card"><span>02</span><h4>Kostkowanie naprzemienne</h4><p>Graj pojedyncze dźwięki ruchem kostki w dół i w górę. Pilnuj równej głośności.</p><small>CEL: KONTROLA PRAWEJ RĘKI</small></article>
+          <article class="exercise-card"><span>03</span><h4>Równe ósemki</h4><p>Na każde kliknięcie metronomu zagraj dwa dźwięki: pierwszy w dół, drugi w górę.</p><small>CEL: POCZUCIE RYTMU</small></article>
+          <article class="exercise-card"><span>04</span><h4>Ćwiczenie słuchu</h4><p>Odsłuchaj dźwięk, a następnie spróbuj znaleźć go na gryfie. Porównaj wysokość obu dźwięków.</p><small>CEL: ROZPOZNAWANIE DŹWIĘKÓW</small></article>
+          <article class="exercise-card"><span>05</span><h4>Czyste dźwięki</h4><p>Graj po jednej strunie. Każdy dźwięk powinien wybrzmiewać wyraźnie, bez przypadkowego dotykania sąsiednich strun.</p><small>CEL: DOKŁADNOŚĆ</small></article>
+          <article class="exercise-card"><span>06</span><h4>Czytanie TAB</h4><p>Przeczytaj numer struny i progu przed zagraniem każdej nuty. Nie zgaduj – sprawdzaj zapis.</p><small>CEL: CZYTANIE TABULATUR</small></article>
+          <article class="exercise-card"><span>07</span><h4>Zmiana dynamiki</h4><p>Zagraj ten sam fragment cicho, a potem głośniej. Kontroluj siłę uderzenia kostką.</p><small>CEL: DYNAMIKA</small></article>
+          <article class="exercise-card"><span>08</span><h4>Ćwiczenie palców</h4><p>Na jednej strunie zagraj kolejno progi 1, 2, 3 i 4. Powtórz na pozostałych strunach.</p><small>CEL: KOORDYNACJA</small></article>
+          <article class="exercise-card"><span>09</span><h4>Równe pauzy</h4><p>Graj dwa dźwięki, zrób pauzę i wróć do rytmu. Utrzymuj puls nawet wtedy, gdy nie grasz.</p><small>CEL: KONTROLA RYTMU</small></article>
+        </div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-top"><span class="eyebrow">QUIZ – PODSTAWY GITARY</span><span id="quizProgress">PYTANIE 1/8</span></div>
+        <h3 id="quizQuestion"></h3>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div id="quizFeedback" class="quiz-feedback"></div>
+        <button class="primary-btn" id="nextQuestion" onclick="nextQuiz()" disabled>NASTĘPNE PYTANIE →</button>
+      </div>
+
+      <div class="progress-card">
+        <h3>Twój postęp w lekcjach</h3>
+        <p>Ukończone lekcje: <strong id="completedCount">0</strong> z 18</p>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <p class="small-note">Oznaczaj ukończone lekcje w zakładce „Nauka gry”.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>RIFF ZONE <span>•</span> UCZ SIĘ. ĆWICZ. GRAJ.</footer>
+</div>
